@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Jalankan go vet
+        run: go vet ./...
+      - name: Jalankan go test dengan race detector
+        run: go test -race -v ./...
+      - name: Build binary gateway
+        run: go build -o /tmp/crystal-gateway ./cmd/server
